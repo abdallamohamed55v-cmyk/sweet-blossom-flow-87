@@ -270,7 +270,9 @@ export default function BuildWorkspacePage() {
       setConsoleEntries={setConsoleEntries}
       setPreviewIframe={setPreviewIframe}
       onBack={() => navigate("/build")}
+      onMenu={() => setMobileSidebarOpen(true)}
     />
+    <BuildMobileSidebar open={mobileSidebarOpen} onClose={() => setMobileSidebarOpen(false)} />
     <div className="hidden md:flex h-[100dvh] w-full ios26-bg text-foreground flex-col">
       {/* Top bar */}
       <header className="shrink-0 mx-2 mt-2 h-14 px-3 flex items-center gap-3 ios26-glass-strong rounded-2xl">
