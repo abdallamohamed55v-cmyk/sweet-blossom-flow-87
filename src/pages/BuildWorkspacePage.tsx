@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowUp, Loader2, FileCode, Eye, Code2, Sparkles, Rocket, ExternalLink, Globe, Save, History, RotateCcw, Upload, Github, Download, Database, Check, Unlink, Smartphone, Tablet, Monitor, DollarSign, X, FileDiff, MousePointerClick, ShieldCheck, Brain, BarChart3, AlertTriangle, CheckCircle2 } from "lucide-react";
 import MobileBuildView from "@/components/build/MobileBuildView";
+import BuildMobileSidebar from "@/components/build/BuildMobileSidebar";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
