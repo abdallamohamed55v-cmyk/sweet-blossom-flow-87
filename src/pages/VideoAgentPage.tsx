@@ -112,9 +112,9 @@ const VideoAgentPage = () => {
         </div>
 
         {/* Input */}
-        <div className="p-4 border-t border-border">
+        <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-border">
           <div className="max-w-3xl mx-auto flex items-end gap-2">
-            <textarea value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } }} placeholder="Ask about video models, prompts, or social media optimization..." rows={1} className="flex-1 bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm text-foreground outline-none resize-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground/50 max-h-32" />
+            <textarea value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } }} placeholder="Ask about video..." rows={1} className="flex-1 min-w-0 bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm text-foreground outline-none resize-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground/50 max-h-32" />
             <button onClick={handleSend} disabled={!input.trim() || isStreaming} className="shrink-0 w-10 h-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center disabled:opacity-30 hover:bg-primary/90 transition-colors">
               {isStreaming ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowUp className="w-4 h-4" />}
             </button>
