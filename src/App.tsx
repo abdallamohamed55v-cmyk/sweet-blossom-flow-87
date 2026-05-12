@@ -20,6 +20,8 @@ import LandingPage from "./pages/LandingPage";
 // Lazy-loaded pages
 const ImagesPage = lazy(() => import("./pages/ImagesPage"));
 const VideosPage = lazy(() => import("./pages/VideosPage"));
+const MediaHubPage = lazy(() => import("./pages/MediaHubPage"));
+const MediaPreviewPage = lazy(() => import("./pages/MediaPreviewPage"));
 
 const SitesPage = lazy(() => import("./pages/SitesPage"));
 const SiteGeneratorPage = lazy(() => import("./pages/SiteGeneratorPage"));
@@ -232,10 +234,12 @@ const App = () => {
                   <Route path="/invite/:token" element={<AcceptInvitePage />} />
                   <Route path="/chat" element={<ProtectedRoute><ChatPage key={currentUserId} /></ProtectedRoute>} />
                   <Route path="/chat/settings" element={<ProtectedRoute><ChatSettingsPage /></ProtectedRoute>} />
-                  <Route path="/images" element={<ProtectedRoute><ImagesPage key={currentUserId} /></ProtectedRoute>} />
+                  <Route path="/media" element={<ProtectedRoute><MediaHubPage key={currentUserId} /></ProtectedRoute>} />
+                  <Route path="/preview/:type" element={<ProtectedRoute><MediaPreviewPage /></ProtectedRoute>} />
+                  <Route path="/images" element={<ProtectedRoute><MediaHubPage key={currentUserId} /></ProtectedRoute>} />
                   <Route path="/images/studio" element={<ProtectedRoute><ImageStudioPage key={currentUserId} /></ProtectedRoute>} />
                   <Route path="/images/agent" element={<ProtectedRoute><ImageAgentPage key={currentUserId} /></ProtectedRoute>} />
-                  <Route path="/videos" element={<ProtectedRoute><VideosPage key={currentUserId} /></ProtectedRoute>} />
+                  <Route path="/videos" element={<ProtectedRoute><MediaHubPage key={currentUserId} /></ProtectedRoute>} />
                   <Route path="/videos/studio" element={<ProtectedRoute><VideoStudioPage key={currentUserId} /></ProtectedRoute>} />
                   <Route path="/videos/agent" element={<ProtectedRoute><VideoAgentPage key={currentUserId} /></ProtectedRoute>} />
                   

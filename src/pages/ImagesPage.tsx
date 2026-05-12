@@ -26,7 +26,7 @@ const ALL_TOOLS = [
   { id: "inpaint", name: "Inpaint", route: "/images/tools/inpaint" },
   { id: "clothes-changer", name: "Clothes Changer", route: "/images/tools/clothes-changer" },
   { id: "headshot", name: "AI Headshot", route: "/images/tools/headshot" },
-  { id: "face-swap", name: "Face Swap", route: "/images/tools/face-swap" },
+  { id: "face-swap", name: "Face Magic", route: "/images/tools/face-swap" },
   { id: "bg-remover", name: "BG Remover", route: "/images/tools/bg-remover" },
   { id: "cartoon", name: "Cartoon", route: "/images/tools/cartoon" },
   { id: "colorizer", name: "Colorizer", route: "/images/tools/colorizer" },
@@ -84,7 +84,9 @@ const HERO_TEXTS = [
   { main: "Create art with", accent: "a single prompt" },
 ];
 
-const ImagesPage = () => {
+const ImagesPage = ({ embedded = false }: { embedded?: boolean } = {}) => {
+  const Wrapper = ({ children }: { children: React.ReactNode }) =>
+    embedded ? <>{children}</> : <AppLayout onSelectConversation={() => {}} onNewChat={() => {}} activeConversationId={null}>{children}</AppLayout>;
   const navigate = useNavigate();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState<Tab>((location.state as any)?.tab || "home");
@@ -171,7 +173,7 @@ const ImagesPage = () => {
 
   if (previewImg) {
     return (
-      <AppLayout onSelectConversation={() => {}} onNewChat={() => {}} activeConversationId={null}>
+      <Wrapper>
         <div className="h-full flex flex-col bg-background">
           <div className="sticky top-0 z-10 px-4 py-3 bg-background/80 backdrop-blur-xl flex items-center gap-3 border-b border-border/30">
             <button onClick={() => setPreviewImg(null)} className="w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground hover:bg-accent/50"><ArrowLeft className="w-5 h-5" /></button>
@@ -192,22 +194,24 @@ const ImagesPage = () => {
             </div>
           </div>
         </div>
-      </AppLayout>
+      </Wrapper>
     );
   }
 
   return (
-    <AppLayout onSelectConversation={() => {}} onNewChat={() => {}} activeConversationId={null}>
+    <Wrapper>
       <div className="h-full flex flex-col bg-background">
-        <AppSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} onNewChat={() => {}} currentMode="images" />
+        {!embedded && <AppSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} onNewChat={() => {}} currentMode="images" />}
         <ModelPickerSheet open={modelPickerOpen} onClose={() => setModelPickerOpen(false)} onSelect={m => { setSelectedModel(m); setModelPickerOpen(false); }} mode="images" selectedModelId={selectedModel.id} />
 
-        <div className="sticky top-0 z-10 px-4 pt-3 pb-2 bg-background/80 backdrop-blur-xl">
-          <div className="flex items-center justify-between">
-            <button onClick={() => setSidebarOpen(true)} className="w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground"><Menu className="w-5 h-5" /></button>
-            <div className="w-9" />
+        {!embedded && (
+          <div className="sticky top-0 z-10 px-4 pt-3 pb-2 bg-background/80 backdrop-blur-xl">
+            <div className="flex items-center justify-between">
+              <button onClick={() => setSidebarOpen(true)} className="w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground"><Menu className="w-5 h-5" /></button>
+              <div className="w-9" />
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="flex-1 overflow-y-auto px-4 pb-24">
           {activeTab === "home" && (
@@ -247,19 +251,40 @@ const ImagesPage = () => {
                 className="min-h-[72px]"
               />
 
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {TOOL_ROWS.map((row, rowIndex) => (
                   <div key={rowIndex} className="overflow-x-auto -mx-4 px-4 scrollbar-hide">
-                    <div className="flex min-w-max gap-3">
-                    {row.map((tool) => {
+                    <div className="flex min-w-max gap-2.5">
+                      {row.map((tool) => {
                         const silk = TOOL_SILK[tool.id] || TOOL_SILK["inpaint"];
+                        const img = getToolImage(tool.id);
                         return (
-                          <motion.button key={tool.id} whileTap={{ scale: 0.96 }} onClick={() => navigate(tool.route)} className="relative h-56 w-44 flex-shrink-0 overflow-hidden rounded-2xl" style={{ background: silk.bg }}>
-                            <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse 150% 100% at 15% 25%, ${silk.s1}, transparent 70%), radial-gradient(ellipse 130% 90% at 85% 75%, ${silk.s2}, transparent 65%), radial-gradient(ellipse 100% 120% at 50% -10%, ${silk.s3}, transparent 60%)` }} />
-                            <div className="absolute inset-0" style={{ background: `radial-gradient(circle 60px at 25% 75%, ${silk.s4}, transparent), radial-gradient(circle 50px at 75% 25%, rgba(255,255,255,0.08), transparent), radial-gradient(circle 80px at 50% 50%, ${silk.s4}, transparent)` }} />
-                            <div className="absolute inset-0" style={{ background: `linear-gradient(160deg, rgba(255,255,255,0.06) 0%, transparent 40%, rgba(255,255,255,0.04) 60%, transparent 100%)` }} />
-                            <div className="absolute inset-0 flex items-center justify-center p-4">
-                              <p className="text-[11px] uppercase tracking-[0.2em] font-bold bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent text-center leading-relaxed drop-shadow-sm">{tool.name}</p>
+                          <motion.button
+                            key={tool.id}
+                            whileTap={{ scale: 0.95 }}
+                            onClick={() => navigate(tool.route)}
+                            className="relative h-32 w-28 flex-shrink-0 overflow-hidden rounded-2xl ring-1 ring-white/10 shadow-lg"
+                            style={{ background: silk.bg }}
+                          >
+                            {/* Image fills whole card */}
+                            {img ? (
+                              <img src={img} alt={tool.name} className="absolute inset-0 h-full w-full object-cover" />
+                            ) : (
+                              <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse at 30% 30%, ${silk.s1}, transparent 70%), radial-gradient(ellipse at 70% 70%, ${silk.s2}, transparent 65%)` }} />
+                            )}
+                            {/* Subtle dark gradient at bottom for label readability */}
+                            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent" />
+                            {/* iOS 26 glass label bar */}
+                            <div
+                              className="absolute inset-x-1.5 bottom-1.5 rounded-xl px-2 py-1.5 backdrop-blur-2xl backdrop-saturate-150 ring-1 ring-white/25"
+                              style={{
+                                background: "linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.10) 100%)",
+                                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 14px rgba(0,0,0,0.18)",
+                              }}
+                            >
+                              <p className="text-[10.5px] font-semibold text-white text-center leading-tight tracking-tight drop-shadow-sm">
+                                {tool.name}
+                              </p>
                             </div>
                           </motion.button>
                         );
@@ -359,7 +384,7 @@ const ImagesPage = () => {
 
         <input ref={fileInputRef} type="file" className="hidden" accept="image/*" onChange={handleFileChange} />
       </div>
-    </AppLayout>
+    </Wrapper>
   );
 };
 
