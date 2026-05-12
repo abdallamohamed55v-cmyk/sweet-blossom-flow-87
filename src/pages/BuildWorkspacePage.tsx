@@ -39,6 +39,7 @@ export default function BuildWorkspacePage() {
   const [authToken, setAuthToken] = useState<string>("");
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
   const [previewIframe, setPreviewIframe] = useState<HTMLIFrameElement | null>(null);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const autoStartedRef = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const autoFixAttemptsRef = useRef<Map<string, number>>(new Map());
