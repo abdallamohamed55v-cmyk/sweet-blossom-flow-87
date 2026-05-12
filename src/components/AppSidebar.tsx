@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Pin, Wallet, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -30,10 +30,6 @@ const serviceItems = [
   { path: "/build", label: "Build" },
 ];
 
-const THEME_PALETTES = [
-  { bg: "hsl(0, 0%, 4%)", surface: "hsl(0, 0%, 8%)" },
-];
-
 const cacheKey = (mode: string, uid: string) => `sidebar:convos:${mode}:${uid}`;
 
 const AppSidebar = ({ open, onClose, onNewChat, onSelectConversation, activeConversationId, currentMode = "chat", inline = false }: AppSidebarProps) => {
@@ -45,11 +41,6 @@ const AppSidebar = ({ open, onClose, onNewChat, onSelectConversation, activeConv
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [credits, setCredits] = useState(0);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
-
-  const palette = useMemo(() => {
-    if (!open) return THEME_PALETTES[0];
-    return THEME_PALETTES[Math.floor(Math.random() * THEME_PALETTES.length)];
-  }, [open]);
 
   // Files & Programming pages: history lives under the input, NOT in the sidebar.
   // On chat & research, show BOTH chat and research conversations together so the user
