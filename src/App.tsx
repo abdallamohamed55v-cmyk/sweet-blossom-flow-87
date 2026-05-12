@@ -18,8 +18,6 @@ import ChatSettingsPage from "./pages/ChatSettingsPage";
 import LandingPage from "./pages/LandingPage";
 
 // Lazy-loaded pages
-const ImagesPage = lazy(() => import("./pages/ImagesPage"));
-const VideosPage = lazy(() => import("./pages/VideosPage"));
 const MediaHubPage = lazy(() => import("./pages/MediaHubPage"));
 const MediaPreviewPage = lazy(() => import("./pages/MediaPreviewPage"));
 const TemplatePreviewPage = lazy(() => import("./pages/TemplatePreviewPage"));
