@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Menu } from "lucide-react";
-import BuildMobileSidebar from "@/components/BuildMobileSidebar";
+import BuildMobileSidebar from "@/components/build/BuildMobileSidebar";
 
 export default function CommunityPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
