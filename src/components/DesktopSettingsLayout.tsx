@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { goBackOr } from "@/lib/navigation";
 import {
-  User, CreditCard, Gift, Globe, Paintbrush, Activity, Info, LogOut, ExternalLink, X, Code2, Flag,
+  User, CreditCard, Gift, Globe, Paintbrush, Activity, Info, LogOut, ExternalLink, X, Flag,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import AppLayout from "@/layouts/AppLayout";
