@@ -143,7 +143,7 @@ const AppSidebar = ({ open, onClose, onNewChat, onSelectConversation, activeConv
   const initial = userName.charAt(0).toUpperCase() || "U";
 
   const innerContent = (
-    <div className="flex flex-col h-full" style={{ background: palette.bg }}>
+    <div className="flex flex-col h-full ios26-glass-strong">
       <div className="h-3" />
 
       {/* New Chat button */}
@@ -240,7 +240,7 @@ const AppSidebar = ({ open, onClose, onNewChat, onSelectConversation, activeConv
         </div>
 
         {/* User + billing merged bar */}
-        <div className="flex items-center rounded-xl overflow-hidden" style={{ background: palette.surface }}>
+        <div className="flex items-center rounded-xl overflow-hidden ios26-glass">
           <button
             onClick={() => { navigate("/settings"); onClose(); }}
             className="flex-1 flex items-center gap-3 px-3 py-2.5 text-left hover:bg-white/5 transition-colors"
@@ -291,7 +291,7 @@ const AppSidebar = ({ open, onClose, onNewChat, onSelectConversation, activeConv
             animate={{ x: 0 }}
             exit={{ x: -280 }}
             transition={{ type: "spring", damping: 28, stiffness: 350 }}
-            className="fixed left-0 top-0 bottom-0 z-[91] w-[280px] flex flex-col overflow-hidden rounded-r-2xl"
+            className="fixed left-0 top-0 bottom-0 z-[91] w-[280px] flex flex-col overflow-hidden rounded-r-[30px]"
             onClick={(e) => e.stopPropagation()}
           >
             {innerContent}
