@@ -129,8 +129,7 @@ const DesktopSidebar = ({ onSelectConversation, onNewChat, activeConversationId 
 
   const navItems: NavItem[] = [
     chatNav,
-    { label: "Images", href: "/images" },
-    { label: "Videos", href: "/videos" },
+    { label: "Media", href: "/media" },
     { label: "Build", href: "/build" },
   ];
 
@@ -156,8 +155,7 @@ const DesktopSidebar = ({ onSelectConversation, onNewChat, activeConversationId 
   const activeSectionFor = (label: string) => {
     switch (label) {
       case "Chat": return isActive("/chat");
-      case "Images": return isActive("/images");
-      case "Videos": return isActive("/videos");
+      case "Media": return isActive("/media") || isActive("/images") || isActive("/videos");
       case "Build": return isActive("/build");
       default: return false;
     }

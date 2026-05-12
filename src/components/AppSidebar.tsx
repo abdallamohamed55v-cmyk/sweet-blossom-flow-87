@@ -24,9 +24,7 @@ interface AppSidebarProps {
 
 const serviceItems = [
   { path: "/chat", label: "Chat" },
-  { path: "/images", label: "Images" },
-  { path: "/videos", label: "Videos" },
-  { path: "/voice", label: "Voice" },
+  { path: "/media", label: "Media" },
   { path: "/build", label: "Build" },
 ];
 
@@ -162,7 +160,9 @@ const AppSidebar = ({ open, onClose, onNewChat, onSelectConversation, activeConv
       <div className="px-3">
         <div className="space-y-0.5">
           {serviceItems.map((item, i) => {
-            const isActive = location.pathname === item.path;
+            const isActive = item.path === "/media"
+              ? ["/media", "/images", "/videos"].some((p) => location.pathname === p || location.pathname.startsWith(p + "/"))
+              : location.pathname === item.path;
             const colors = ["text-blue-400", "text-emerald-400", "text-rose-400", "text-amber-400", "text-violet-400", "text-cyan-400"];
             const activeColor = colors[i % colors.length];
             return (

@@ -22,6 +22,7 @@ const ImagesPage = lazy(() => import("./pages/ImagesPage"));
 const VideosPage = lazy(() => import("./pages/VideosPage"));
 const MediaHubPage = lazy(() => import("./pages/MediaHubPage"));
 const MediaPreviewPage = lazy(() => import("./pages/MediaPreviewPage"));
+const TemplatePreviewPage = lazy(() => import("./pages/TemplatePreviewPage"));
 
 const SitesPage = lazy(() => import("./pages/SitesPage"));
 const SiteGeneratorPage = lazy(() => import("./pages/SiteGeneratorPage"));
@@ -242,6 +243,7 @@ const App = () => {
                   <Route path="/videos" element={<ProtectedRoute><MediaHubPage key={currentUserId} /></ProtectedRoute>} />
                   <Route path="/videos/studio" element={<ProtectedRoute><VideoStudioPage key={currentUserId} /></ProtectedRoute>} />
                   <Route path="/videos/agent" element={<ProtectedRoute><VideoAgentPage key={currentUserId} /></ProtectedRoute>} />
+                  <Route path="/template/:id" element={<ProtectedRoute><TemplatePreviewPage /></ProtectedRoute>} />
                   
                   <Route path="/sites" element={<ProtectedRoute><SitesPage key={currentUserId} /></ProtectedRoute>} />
                   <Route path="/sites/new" element={<ProtectedRoute><SiteGeneratorPage /></ProtectedRoute>} />
