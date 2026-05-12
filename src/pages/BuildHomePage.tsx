@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUp, Plus, Loader2, Menu, Paperclip, Palette, Database, ChevronRight, X,
-  Image as ImageIcon, FileText, Search, Check
+  Image as ImageIcon, FileText, Check
 } from "lucide-react";
 import { toast } from "sonner";
 
