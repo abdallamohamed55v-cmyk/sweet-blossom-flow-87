@@ -24,16 +24,16 @@ const navItems: NavItem[] = [
       {
         title: "AI Creation",
         items: [
-          { label: "AI Image Generator", desc: "Create stunning visuals with Megsy Pro", href: "/services/images" },
-          { label: "AI Video Generator", desc: "Generate cinematic videos instantly", href: "/services/videos" },
-          { label: "AI Chat", desc: "Chat with 80+ models including Megsy Pro", href: "/services/chat" },
+          { label: "AI Image Generator", desc: "Create stunning visuals with Megsy Pro", href: "/images" },
+          { label: "AI Video Generator", desc: "Generate cinematic videos instantly", href: "/videos" },
+          { label: "AI Chat", desc: "Chat with 80+ models including Megsy Pro", href: "/chat" },
         ],
       },
       {
         title: "Productivity",
         items: [
-          { label: "File Analysis", desc: "Upload & analyze documents with AI", href: "/services/files" },
-          { label: "Code Builder", desc: "Build & deploy full-stack apps", href: "/services/code" },
+          { label: "File Analysis", desc: "Upload & analyze documents with AI", href: "/chat" },
+          { label: "Code Builder", desc: "Build & deploy full-stack apps", href: "/build" },
         ],
       },
     ],
@@ -45,33 +45,33 @@ const navItems: NavItem[] = [
       {
         title: "Image",
         items: [
-          { label: "AI Generator", desc: "Create stunning visuals", href: "/services/images" },
-          { label: "Image Editor", desc: "Modify with precision", href: "/services/images" },
-          { label: "Style Transfer", desc: "Apply unique styles", href: "/services/images" },
+          { label: "AI Generator", desc: "Create stunning visuals", href: "/images" },
+          { label: "Image Editor", desc: "Modify with precision", href: "/images/studio" },
+          { label: "Style Transfer", desc: "Apply unique styles", href: "/images/studio" },
         ],
       },
       {
         title: "Video",
         items: [
-          { label: "Text to Video", desc: "Generate from scratch", href: "/services/videos" },
-          { label: "Image to Video", desc: "Animate your photos", href: "/services/videos" },
-          { label: "Video Editor", desc: "AI-powered editing", href: "/services/videos" },
+          { label: "Text to Video", desc: "Generate from scratch", href: "/videos" },
+          { label: "Image to Video", desc: "Animate your photos", href: "/videos/studio" },
+          { label: "Video Editor", desc: "AI-powered editing", href: "/videos/studio" },
         ],
       },
       {
         title: "Editing",
         items: [
-          { label: "Magic Erase", desc: "Remove unwanted objects", href: "/services/images" },
-          { label: "Background", desc: "Remove or replace bg", href: "/services/images" },
-          { label: "Inpainting", desc: "Fill missing areas", href: "/services/images" },
+          { label: "Magic Erase", desc: "Remove unwanted objects", href: "/images/tools/remover" },
+          { label: "Background", desc: "Remove or replace bg", href: "/images/tools/bg-remover" },
+          { label: "Inpainting", desc: "Fill missing areas", href: "/images/tools/inpaint" },
         ],
       },
       {
         title: "Upscaling",
         items: [
-          { label: "Image Upscale", desc: "Enhance resolution", href: "/services/images" },
-          { label: "Video Enhance", desc: "4K video upscaling", href: "/services/videos" },
-          { label: "Face Restore", desc: "Fix and enhance faces", href: "/services/images" },
+          { label: "Image Upscale", desc: "Enhance resolution", href: "/images/studio" },
+          { label: "Video Enhance", desc: "4K video upscaling", href: "/videos/tools/upscale" },
+          { label: "Face Restore", desc: "Fix and enhance faces", href: "/images/tools/retouching" },
         ],
       },
     ],
@@ -83,10 +83,9 @@ const navItems: NavItem[] = [
       {
         title: "Resources",
         items: [
-          { label: "Blog", desc: "Tips, tutorials and updates", href: "/blog" },
           { label: "Support", desc: "Get help from our AI assistant", href: "/support" },
-          { label: "Changelog", desc: "What's new in Megsy", href: "/changelog" },
-          { label: "Models", desc: "Explore Megsy AI models", href: "/models" },
+          { label: "Pricing", desc: "Plans and credits", href: "/pricing" },
+          { label: "Contact", desc: "Reach out to our team", href: "/contact" },
         ],
       },
     ],
