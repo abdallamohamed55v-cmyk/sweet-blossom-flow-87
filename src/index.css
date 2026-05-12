@@ -46,6 +46,16 @@ input, textarea, select {
   }
 }
 
+/* Hide UnicornStudio watermark globally without touching the canvas */
+.unicorn-bg a[href*="unicorn.studio"],
+.unicorn-bg a[href*="unicornstudio"],
+.unicorn-bg [class*="unicorn-watermark"],
+.unicorn-bg [data-us-watermark] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 @layer base {
   :root,
   [data-theme="light"] {
