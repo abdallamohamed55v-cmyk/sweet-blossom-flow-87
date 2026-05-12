@@ -295,7 +295,7 @@ const App = () => {
                   <Route path="/code" element={<Navigate to="/build" replace />} />
                   <Route path="/code/workspace" element={<Navigate to="/build" replace />} />
                   <Route path="/code/preview/:projectId" element={<ProtectedRoute><PreviewPage /></ProtectedRoute>} />
-                  <Route path="/build" element={<ProtectedRoute><BuildHomePage key={currentUserId} /></ProtectedRoute>} />
+                  <Route path="/build" element={<BuildHomePage key={currentUserId} />} />
                   <Route path="/build/:projectId" element={<ProtectedRoute><BuildWorkspacePage key={currentUserId} /></ProtectedRoute>} />
                   <Route path="/community" element={<ProtectedRoute><CommunityPage /></ProtectedRoute>} />
                   <Route path="/build/:projectId/domains" element={<ProtectedRoute><ProjectDomainsPage /></ProtectedRoute>} />
