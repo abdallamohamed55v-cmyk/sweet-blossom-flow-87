@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowUp, Loader2, FileCode, Eye, Code2, Sparkles, Rocket, ExternalLink, Globe, Save, History, RotateCcw, Upload, Github, Download, Database, Check, Unlink, Smartphone, Tablet, Monitor, DollarSign, X, FileDiff, MousePointerClick, ShieldCheck, Brain, BarChart3, AlertTriangle, CheckCircle2 } from "lucide-react";
 import MobileBuildView from "@/components/build/MobileBuildView";
+import BuildMobileSidebar from "@/components/build/BuildMobileSidebar";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -38,6 +39,7 @@ export default function BuildWorkspacePage() {
   const [authToken, setAuthToken] = useState<string>("");
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
   const [previewIframe, setPreviewIframe] = useState<HTMLIFrameElement | null>(null);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const autoStartedRef = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const autoFixAttemptsRef = useRef<Map<string, number>>(new Map());
@@ -268,7 +270,9 @@ export default function BuildWorkspacePage() {
       setConsoleEntries={setConsoleEntries}
       setPreviewIframe={setPreviewIframe}
       onBack={() => navigate("/build")}
+      onMenu={() => setMobileSidebarOpen(true)}
     />
+    <BuildMobileSidebar open={mobileSidebarOpen} onClose={() => setMobileSidebarOpen(false)} />
     <div className="hidden md:flex h-[100dvh] w-full ios26-bg text-foreground flex-col">
       {/* Top bar */}
       <header className="shrink-0 mx-2 mt-2 h-14 px-3 flex items-center gap-3 ios26-glass-strong rounded-2xl">
