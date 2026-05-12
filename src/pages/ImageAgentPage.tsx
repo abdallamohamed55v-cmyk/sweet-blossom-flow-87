@@ -133,16 +133,16 @@ const ImageAgentPage = () => {
         </div>
 
         {/* Input */}
-        <div className="p-4 border-t border-border">
+        <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-border">
           <div className="max-w-3xl mx-auto flex items-end gap-2">
             <textarea
               ref={textareaRef}
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } }}
-              placeholder="Ask about prompts, models, or social media optimization..."
+              placeholder="Ask about prompts or models..."
               rows={1}
-              className="flex-1 bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm text-foreground outline-none resize-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground/50 max-h-32"
+              className="flex-1 min-w-0 bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm text-foreground outline-none resize-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground/50 max-h-32"
             />
             <button
               onClick={handleSend}
