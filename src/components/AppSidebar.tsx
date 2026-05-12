@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Pin, Wallet, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -30,10 +30,6 @@ const serviceItems = [
   { path: "/build", label: "Build" },
 ];
 
-const THEME_PALETTES = [
-  { bg: "hsl(0, 0%, 4%)", surface: "hsl(0, 0%, 8%)" },
-];
-
 const cacheKey = (mode: string, uid: string) => `sidebar:convos:${mode}:${uid}`;
 
 const AppSidebar = ({ open, onClose, onNewChat, onSelectConversation, activeConversationId, currentMode = "chat", inline = false }: AppSidebarProps) => {
@@ -45,11 +41,6 @@ const AppSidebar = ({ open, onClose, onNewChat, onSelectConversation, activeConv
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [credits, setCredits] = useState(0);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
-
-  const palette = useMemo(() => {
-    if (!open) return THEME_PALETTES[0];
-    return THEME_PALETTES[Math.floor(Math.random() * THEME_PALETTES.length)];
-  }, [open]);
 
   // Files & Programming pages: history lives under the input, NOT in the sidebar.
   // On chat & research, show BOTH chat and research conversations together so the user
@@ -143,7 +134,7 @@ const AppSidebar = ({ open, onClose, onNewChat, onSelectConversation, activeConv
   const initial = userName.charAt(0).toUpperCase() || "U";
 
   const innerContent = (
-    <div className="flex flex-col h-full" style={{ background: palette.bg }}>
+    <div className="flex flex-col h-full ios26-glass-strong">
       <div className="h-3" />
 
       {/* New Chat button */}
@@ -240,7 +231,7 @@ const AppSidebar = ({ open, onClose, onNewChat, onSelectConversation, activeConv
         </div>
 
         {/* User + billing merged bar */}
-        <div className="flex items-center rounded-xl overflow-hidden" style={{ background: palette.surface }}>
+        <div className="flex items-center rounded-xl overflow-hidden ios26-glass">
           <button
             onClick={() => { navigate("/settings"); onClose(); }}
             className="flex-1 flex items-center gap-3 px-3 py-2.5 text-left hover:bg-white/5 transition-colors"
@@ -291,7 +282,7 @@ const AppSidebar = ({ open, onClose, onNewChat, onSelectConversation, activeConv
             animate={{ x: 0 }}
             exit={{ x: -280 }}
             transition={{ type: "spring", damping: 28, stiffness: 350 }}
-            className="fixed left-0 top-0 bottom-0 z-[91] w-[280px] flex flex-col overflow-hidden rounded-r-2xl"
+            className="fixed left-0 top-0 bottom-0 z-[91] w-[280px] flex flex-col overflow-hidden rounded-r-[30px]"
             onClick={(e) => e.stopPropagation()}
           >
             {innerContent}
