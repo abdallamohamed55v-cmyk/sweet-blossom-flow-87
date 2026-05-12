@@ -14,7 +14,6 @@ import TranslationWrapper from "./components/TranslationWrapper";
 import AuthPage from "./pages/AuthPage";
 import OAuthCallbackPage from "./pages/OAuthCallbackPage";
 import ChatPage from "./pages/ChatPage";
-import ChatSettingsPage from "./pages/ChatSettingsPage";
 import LandingPage from "./pages/LandingPage";
 
 // Lazy-loaded pages
@@ -22,17 +21,11 @@ const MediaHubPage = lazy(() => import("./pages/MediaHubPage"));
 const MediaPreviewPage = lazy(() => import("./pages/MediaPreviewPage"));
 const TemplatePreviewPage = lazy(() => import("./pages/TemplatePreviewPage"));
 
-const SitesPage = lazy(() => import("./pages/SitesPage"));
-const SiteGeneratorPage = lazy(() => import("./pages/SiteGeneratorPage"));
-const SiteDetailPage = lazy(() => import("./pages/SiteDetailPage"));
-const PublicSitePage = lazy(() => import("./pages/PublicSitePage"));
-const PreviewPage = lazy(() => import("./pages/PreviewPage"));
 const BuildHomePage = lazy(() => import("./pages/BuildHomePage"));
 const BuildWorkspacePage = lazy(() => import("./pages/BuildWorkspacePage"));
 const CommunityPage = lazy(() => import("./pages/CommunityPage"));
 const ProjectDomainsPage = lazy(() => import("./pages/ProjectDomainsPage"));
 const DomainsSettingsPage = lazy(() => import("./pages/DomainsSettingsPage"));
-const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const CustomizationPage = lazy(() => import("./pages/CustomizationPage"));
@@ -47,43 +40,20 @@ const ChangeEmailPage = lazy(() => import("./pages/ChangeEmailPage"));
 const ChangePasswordPage = lazy(() => import("./pages/ChangePasswordPage"));
 const DeleteAccountPage = lazy(() => import("./pages/DeleteAccountPage"));
 const WithdrawPage = lazy(() => import("./pages/WithdrawPage"));
-const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
 const NotificationSettingsPage = lazy(() => import("./pages/NotificationSettingsPage"));
 const OAuthAuthorizePage = lazy(() => import("./pages/OAuthAuthorizePage"));
 const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage"));
 const SharedChatPage = lazy(() => import("./pages/SharedChatPage"));
 const AcceptInvitePage = lazy(() => import("./pages/AcceptInvitePage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
-const ServiceImagesPage = lazy(() => import("./pages/services/ServiceImagesPage"));
-const ServiceVideosPage = lazy(() => import("./pages/services/ServiceVideosPage"));
-const ServiceChatPage = lazy(() => import("./pages/services/ServiceChatPage"));
-const ServiceFilesPage = lazy(() => import("./pages/services/ServiceFilesPage"));
-const ServiceCodePage = lazy(() => import("./pages/services/ServiceCodePage"));
 const ImageStudioPage = lazy(() => import("./pages/ImageStudioPage"));
 const VideoStudioPage = lazy(() => import("./pages/VideoStudioPage"));
-const ImageAgentPage = lazy(() => import("./pages/ImageAgentPage"));
-const VideoAgentPage = lazy(() => import("./pages/VideoAgentPage"));
 const EgyptPage = lazy(() => import("./pages/EgyptPage"));
-const ModelsPage = lazy(() => import("./pages/ModelsPage"));
 const CookiePolicyPage = lazy(() => import("./pages/CookiePolicyPage"));
-const CareersPage = lazy(() => import("./pages/CareersPage"));
 const SecurityPage = lazy(() => import("./pages/SecurityPage"));
-const BlogPage = lazy(() => import("./pages/BlogPage"));
-const ChangelogPage = lazy(() => import("./pages/ChangelogPage"));
 const SupportPage = lazy(() => import("./pages/SupportPage"));
 const EnterprisePage = lazy(() => import("./pages/EnterprisePage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
-const AuthDocsPage = lazy(() => import("./pages/AuthDocsPage"));
-const VoicePage = lazy(() => import("./pages/VoicePage"));
-const VoiceChangerPage = lazy(() => import("./pages/voice/VoiceChangerPage"));
-const CloneVoicePage = lazy(() => import("./pages/voice/CloneVoicePage"));
-const TTSPage = lazy(() => import("./pages/voice/TTSPage"));
-const VoiceCallPage = lazy(() => import("./pages/voice/VoiceCallPage"));
-const MusicGeneratorPage = lazy(() => import("./pages/voice/MusicGeneratorPage"));
-const MusicPlayerPage = lazy(() => import("./pages/voice/MusicPlayerPage"));
-const NoiseRemoverPage = lazy(() => import("./pages/voice/NoiseRemoverPage"));
-const VoiceTranslatePage = lazy(() => import("./pages/voice/VoiceTranslatePage"));
-const VoiceStudioPage = lazy(() => import("./pages/voice/VoiceStudioPage"));
 const VideoToTextPage = lazy(() => import("./pages/tools/VideoToTextPage"));
 const AIPersonalizationPage = lazy(() => import("./pages/AIPersonalizationPage"));
 const MemoryPage = lazy(() => import("./pages/MemoryPage"));
@@ -119,10 +89,6 @@ const VideoBgReplacerPage = lazy(() => import("./pages/tools/VideoBgReplacerPage
 const VideoIntroPage = lazy(() => import("./pages/tools/VideoIntroPage"));
 const VideoDenoisePage = lazy(() => import("./pages/tools/VideoDenoisePage"));
 const ThumbnailGeneratorPage = lazy(() => import("./pages/tools/ThumbnailGeneratorPage"));
-const KaraokeSeparatorPage = lazy(() => import("./pages/voice/KaraokeSeparatorPage"));
-const PodcastEditorPage = lazy(() => import("./pages/voice/PodcastEditorPage"));
-const AudioRestorationPage = lazy(() => import("./pages/voice/AudioRestorationPage"));
-const AudioTranscriptionPage = lazy(() => import("./pages/voice/AudioTranscriptionPage"));
 const SkillsSettingsPage = lazy(() => import("./pages/SkillsSettingsPage"));
 const SkillsNewPage = lazy(() => import("./pages/SkillsNewPage"));
 
@@ -225,28 +191,38 @@ const App = () => {
               <CookieConsent />
               <Suspense fallback={<LazyFallback />}>
                 <Routes>
+                  {/* Auth */}
                   <Route path="/auth" element={<AuthPage />} />
                   <Route path="/auth/callback/:provider" element={<OAuthCallbackPage />} />
-                  <Route path="/pricing" element={<PricingPage />} />
+                  <Route path="/oauth/authorize" element={<OAuthAuthorizePage />} />
+                  <Route path="/reset-password" element={<ResetPasswordPage />} />
+
+                  {/* Public / marketing */}
                   <Route path="/" element={<LandingPage />} />
+                  <Route path="/pricing" element={<PricingPage />} />
+                  <Route path="/contact" element={<ContactPage />} />
+                  <Route path="/egypt" element={<EgyptPage />} />
+                  <Route path="/cookies" element={<CookiePolicyPage />} />
+                  <Route path="/support" element={<SupportPage />} />
+                  <Route path="/security" element={<SecurityPage />} />
+                  <Route path="/enterprise" element={<EnterprisePage />} />
+                  <Route path="/about" element={<ProtectedRoute><AboutPage /></ProtectedRoute>} />
+
+                  {/* Sharing */}
                   <Route path="/share/:shareId" element={<SharedChatPage />} />
                   <Route path="/invite/:token" element={<AcceptInvitePage />} />
+
+                  {/* Chat */}
                   <Route path="/chat" element={<ProtectedRoute><ChatPage key={currentUserId} /></ProtectedRoute>} />
-                  <Route path="/chat/settings" element={<ProtectedRoute><ChatSettingsPage /></ProtectedRoute>} />
+
+                  {/* Media hub */}
                   <Route path="/media" element={<ProtectedRoute><MediaHubPage key={currentUserId} /></ProtectedRoute>} />
                   <Route path="/preview/:type" element={<ProtectedRoute><MediaPreviewPage /></ProtectedRoute>} />
+                  <Route path="/template/:id" element={<ProtectedRoute><TemplatePreviewPage /></ProtectedRoute>} />
+
+                  {/* Images */}
                   <Route path="/images" element={<ProtectedRoute><MediaHubPage key={currentUserId} /></ProtectedRoute>} />
                   <Route path="/images/studio" element={<ProtectedRoute><ImageStudioPage key={currentUserId} /></ProtectedRoute>} />
-                  <Route path="/images/agent" element={<ProtectedRoute><ImageAgentPage key={currentUserId} /></ProtectedRoute>} />
-                  <Route path="/videos" element={<ProtectedRoute><MediaHubPage key={currentUserId} /></ProtectedRoute>} />
-                  <Route path="/videos/studio" element={<ProtectedRoute><VideoStudioPage key={currentUserId} /></ProtectedRoute>} />
-                  <Route path="/videos/agent" element={<ProtectedRoute><VideoAgentPage key={currentUserId} /></ProtectedRoute>} />
-                  <Route path="/template/:id" element={<ProtectedRoute><TemplatePreviewPage /></ProtectedRoute>} />
-                  
-                  <Route path="/sites" element={<ProtectedRoute><SitesPage key={currentUserId} /></ProtectedRoute>} />
-                  <Route path="/sites/new" element={<ProtectedRoute><SiteGeneratorPage /></ProtectedRoute>} />
-                  <Route path="/sites/:id" element={<ProtectedRoute><SiteDetailPage /></ProtectedRoute>} />
-                  <Route path="/site/:slug" element={<PublicSitePage />} />
                   <Route path="/images/tools/inpaint" element={<ProtectedRoute><InpaintPage /></ProtectedRoute>} />
                   <Route path="/images/tools/clothes-changer" element={<ProtectedRoute><ClothesChangerPage /></ProtectedRoute>} />
                   <Route path="/images/tools/headshot" element={<ProtectedRoute><HeadshotPage /></ProtectedRoute>} />
@@ -265,6 +241,10 @@ const App = () => {
                   <Route path="/images/tools/product-photo" element={<ProtectedRoute><ProductPhotoPage /></ProtectedRoute>} />
                   <Route path="/images/tools/logo-generator" element={<ProtectedRoute><LogoGeneratorPage /></ProtectedRoute>} />
                   <Route path="/images/tools/perspective-correction" element={<ProtectedRoute><PerspectiveCorrectionPage /></ProtectedRoute>} />
+
+                  {/* Videos */}
+                  <Route path="/videos" element={<ProtectedRoute><MediaHubPage key={currentUserId} /></ProtectedRoute>} />
+                  <Route path="/videos/studio" element={<ProtectedRoute><VideoStudioPage key={currentUserId} /></ProtectedRoute>} />
                   <Route path="/videos/tools/swap-characters" element={<ProtectedRoute><VideoSwapPage /></ProtectedRoute>} />
                   <Route path="/videos/tools/upscale" element={<ProtectedRoute><VideoUpscalePage /></ProtectedRoute>} />
                   <Route path="/videos/tools/talking-photo" element={<ProtectedRoute><TalkingPhotoPage /></ProtectedRoute>} />
@@ -279,32 +259,21 @@ const App = () => {
                   <Route path="/videos/tools/video-intro" element={<ProtectedRoute><VideoIntroPage /></ProtectedRoute>} />
                   <Route path="/videos/tools/video-denoise" element={<ProtectedRoute><VideoDenoisePage /></ProtectedRoute>} />
                   <Route path="/videos/tools/thumbnail-generator" element={<ProtectedRoute><ThumbnailGeneratorPage /></ProtectedRoute>} />
-                  <Route path="/voice" element={<ProtectedRoute><VoicePage key={currentUserId} /></ProtectedRoute>} />
-                  <Route path="/voice/changer" element={<ProtectedRoute><VoiceChangerPage /></ProtectedRoute>} />
-                  <Route path="/voice/clone" element={<ProtectedRoute><CloneVoicePage /></ProtectedRoute>} />
-                  <Route path="/voice/tts" element={<ProtectedRoute><TTSPage /></ProtectedRoute>} />
-                  <Route path="/voice/music" element={<ProtectedRoute><MusicGeneratorPage /></ProtectedRoute>} />
-                  <Route path="/voice/music/:id" element={<ProtectedRoute><MusicPlayerPage /></ProtectedRoute>} />
-                  <Route path="/voice/call" element={<ProtectedRoute><VoiceCallPage /></ProtectedRoute>} />
-                  <Route path="/voice/noise-remover" element={<ProtectedRoute><NoiseRemoverPage /></ProtectedRoute>} />
-                  <Route path="/voice/translate" element={<ProtectedRoute><VoiceTranslatePage /></ProtectedRoute>} />
-                  <Route path="/voice/studio" element={<ProtectedRoute><VoiceStudioPage /></ProtectedRoute>} />
-                  <Route path="/voice/karaoke-separator" element={<ProtectedRoute><KaraokeSeparatorPage /></ProtectedRoute>} />
-                  <Route path="/voice/podcast-editor" element={<ProtectedRoute><PodcastEditorPage /></ProtectedRoute>} />
-                  <Route path="/voice/audio-restoration" element={<ProtectedRoute><AudioRestorationPage /></ProtectedRoute>} />
-                  <Route path="/voice/transcription" element={<ProtectedRoute><AudioTranscriptionPage /></ProtectedRoute>} />
-                  {/* Old learning/shopping/research standalone pages removed — modes live inside /chat now */}
+
+                  {/* Research */}
                   <Route path="/research/preview/:id" element={<ProtectedRoute><ResearchPreviewPage /></ProtectedRoute>} />
                   <Route path="/research/share/:token" element={<ResearchPreviewPage />} />
+
+                  {/* Build (formerly /code) */}
                   <Route path="/code" element={<Navigate to="/build" replace />} />
                   <Route path="/code/workspace" element={<Navigate to="/build" replace />} />
-                  <Route path="/code/preview/:projectId" element={<ProtectedRoute><PreviewPage /></ProtectedRoute>} />
+                  <Route path="/code/preview/:projectId" element={<Navigate to="/build" replace />} />
                   <Route path="/build" element={<BuildHomePage key={currentUserId} />} />
                   <Route path="/build/:projectId" element={<ProtectedRoute><BuildWorkspacePage key={currentUserId} /></ProtectedRoute>} />
-                  <Route path="/community" element={<ProtectedRoute><CommunityPage /></ProtectedRoute>} />
                   <Route path="/build/:projectId/domains" element={<ProtectedRoute><ProjectDomainsPage /></ProtectedRoute>} />
-                  <Route path="/settings/domains" element={<ProtectedRoute><DomainsSettingsPage /></ProtectedRoute>} />
-                  <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+                  <Route path="/community" element={<ProtectedRoute><CommunityPage /></ProtectedRoute>} />
+
+                  {/* Settings */}
                   <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
                   <Route path="/settings/customization" element={<ProtectedRoute><CustomizationPage /></ProtectedRoute>} />
                   <Route path="/settings/ai-personalization" element={<ProtectedRoute><AIPersonalizationPage /></ProtectedRoute>} />
@@ -321,28 +290,9 @@ const App = () => {
                   <Route path="/settings/change-password" element={<ProtectedRoute><ChangePasswordPage /></ProtectedRoute>} />
                   <Route path="/settings/delete-account" element={<ProtectedRoute><DeleteAccountPage /></ProtectedRoute>} />
                   <Route path="/settings/withdraw" element={<ProtectedRoute><WithdrawPage /></ProtectedRoute>} />
-                  <Route path="/notifications" element={<ProtectedRoute><NotificationsPage /></ProtectedRoute>} />
                   <Route path="/settings/notifications" element={<ProtectedRoute><NotificationSettingsPage /></ProtectedRoute>} />
-                  <Route path="/oauth/authorize" element={<OAuthAuthorizePage />} />
-                  <Route path="/reset-password" element={<ResetPasswordPage />} />
-                  <Route path="/contact" element={<ContactPage />} />
-                  <Route path="/egypt" element={<EgyptPage />} />
-                  <Route path="/apis" element={<PricingPage />} />
-                  <Route path="/models" element={<ModelsPage />} />
-                  <Route path="/cookies" element={<CookiePolicyPage />} />
-                  <Route path="/support" element={<SupportPage />} />
-                  <Route path="/careers" element={<CareersPage />} />
-                  <Route path="/security" element={<SecurityPage />} />
-                  <Route path="/blog" element={<BlogPage />} />
-                  <Route path="/changelog" element={<ChangelogPage />} />
-                  <Route path="/services/images" element={<ServiceImagesPage />} />
-                  <Route path="/services/videos" element={<ServiceVideosPage />} />
-                  <Route path="/services/chat" element={<ServiceChatPage />} />
-                  <Route path="/services/files" element={<ServiceFilesPage />} />
-                  <Route path="/services/code" element={<ServiceCodePage />} />
-                  <Route path="/enterprise" element={<EnterprisePage />} />
-                  <Route path="/about" element={<ProtectedRoute><AboutPage /></ProtectedRoute>} />
-                  <Route path="/auth/docs" element={<AuthDocsPage />} />
+                  <Route path="/settings/domains" element={<ProtectedRoute><DomainsSettingsPage /></ProtectedRoute>} />
+
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

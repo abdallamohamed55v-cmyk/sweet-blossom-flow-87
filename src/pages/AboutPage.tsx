@@ -1,15 +1,11 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, ChevronRight, Globe, Flag, Shield, BookOpen, Newspaper, History, Briefcase, HeartHandshake } from "lucide-react";
+import { ArrowLeft, ChevronRight, Globe, Flag, Shield, HeartHandshake } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const links = [
   { icon: Globe, label: "About Megsy", desc: "Learn about the platform", path: "https://about.megsyai.com", external: true },
   { icon: Flag, label: "About Egypt", desc: "Our roots and vision", path: "/egypt" },
-  { icon: BookOpen, label: "Models", desc: "AI models we support", path: "/models" },
   { icon: Shield, label: "Security", desc: "How we protect your data", path: "/security" },
-  { icon: Newspaper, label: "Blog", desc: "Latest news and updates", path: "/blog" },
-  { icon: History, label: "Changelog", desc: "What's new", path: "/changelog" },
-  { icon: Briefcase, label: "Careers", desc: "Join our team", path: "/careers" },
   { icon: HeartHandshake, label: "Support", desc: "Get help", path: "/support" },
 ];
 

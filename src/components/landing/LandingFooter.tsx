@@ -3,20 +3,17 @@ import { useNavigate } from "react-router-dom";
 
 const footerLinks = {
   Create: [
-    { label: "AI Chat", href: "/services/chat" },
-    { label: "Image Generation", href: "/services/images" },
-    { label: "Video Generation", href: "/services/videos" },
-    { label: "Code Builder", href: "/services/code" },
-    { label: "File Analysis", href: "/services/files" },
+    { label: "AI Chat", href: "/chat" },
+    { label: "Image Generation", href: "/images" },
+    { label: "Video Generation", href: "/videos" },
+    { label: "Code Builder", href: "/build" },
   ],
   Product: [
-    { label: "Models", href: "/models" },
     { label: "Pricing", href: "/pricing" },
-    { label: "Changelog", href: "/changelog" },
-    { label: "Blog", href: "/blog" },
+    { label: "Enterprise", href: "/enterprise" },
+    { label: "About", href: "/about" },
   ],
   Company: [
-    { label: "Careers", href: "/careers" },
     { label: "Security", href: "/security" },
     { label: "Support", href: "/support" },
     { label: "Contact", href: "/contact" },

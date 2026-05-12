@@ -82,10 +82,10 @@ const NotificationBell = () => {
         </div>
         <div className="border-t border-border px-4 py-3">
           <button
-            onClick={() => navigate("/notifications")}
+            onClick={() => navigate("/settings/notifications")}
             className="text-xs text-primary hover:underline w-full text-center"
           >
-            View all notifications
+            Notification settings
           </button>
         </div>
       </DrawerContent>
