@@ -1,0 +1,15 @@
+project_id = "ltgampdtawuefwwayncx"
+
+[functions.bundle-preview-fast]
+verify_jwt = false
+
+[functions.chat-completion]
+verify_jwt = false
+[functions.project-self-test]
+verify_jwt = true
+
+[functions.index-project-files]
+verify_jwt = true
+
+[functions.track-visit]
+verify_jwt = false
