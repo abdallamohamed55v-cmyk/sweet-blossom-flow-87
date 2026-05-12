@@ -88,7 +88,9 @@ const TOOL_SERVICES = [
   { id: "transcription", title: "Transcription", route: "/voice/transcription", icon: <AudioLines className="w-5 h-5" /> },
 ];
 
-const VoicePage = () => {
+const VoicePage = ({ embedded = false }: { embedded?: boolean } = {}) => {
+  const Wrapper = ({ children }: { children: React.ReactNode }) =>
+    embedded ? <>{children}</> : <AppLayout onSelectConversation={() => {}} onNewChat={() => {}} activeConversationId={null}>{children}</AppLayout>;
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -100,16 +102,18 @@ const VoicePage = () => {
   }, []);
 
   return (
-    <AppLayout onSelectConversation={() => {}} onNewChat={() => {}} activeConversationId={null}>
+    <Wrapper>
       <div className="h-full flex flex-col bg-background">
-        <AppSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} onNewChat={() => {}} currentMode="voice" />
+        {!embedded && <AppSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} onNewChat={() => {}} currentMode="voice" />}
 
-        <div className="sticky top-0 z-10 px-4 py-3 bg-background/80 backdrop-blur-xl">
-          <div className="flex items-center justify-between">
-            <button onClick={() => setSidebarOpen(true)} className="w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground"><Menu className="w-5 h-5" /></button>
-            <div className="w-9" />
+        {!embedded && (
+          <div className="sticky top-0 z-10 px-4 py-3 bg-background/80 backdrop-blur-xl">
+            <div className="flex items-center justify-between">
+              <button onClick={() => setSidebarOpen(true)} className="w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground"><Menu className="w-5 h-5" /></button>
+              <div className="w-9" />
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="flex-1 overflow-y-auto px-4 pb-24">
           {/* Hero - blue gradient text like landing */}
@@ -193,7 +197,7 @@ const VoicePage = () => {
           </div>
         </div>
       </div>
-    </AppLayout>
+    </Wrapper>
   );
 };
 

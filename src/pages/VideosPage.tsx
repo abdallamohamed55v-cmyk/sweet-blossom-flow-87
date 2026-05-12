@@ -73,7 +73,9 @@ const HERO_TEXTS = [
   { main: "Create videos with", accent: "AI magic" },
 ];
 
-const VideosPage = () => {
+const VideosPage = ({ embedded = false }: { embedded?: boolean } = {}) => {
+  const Wrapper = ({ children }: { children: React.ReactNode }) =>
+    embedded ? <>{children}</> : <AppLayout onSelectConversation={() => {}} onNewChat={() => {}} activeConversationId={null}>{children}</AppLayout>;
   const navigate = useNavigate();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState<Tab>((location.state as any)?.tab || "home");
@@ -150,7 +152,7 @@ const VideosPage = () => {
 
   if (previewVid) {
     return (
-      <AppLayout onSelectConversation={() => {}} onNewChat={() => {}} activeConversationId={null}>
+      <Wrapper>
         <div className="h-full flex flex-col bg-background">
           <div className="sticky top-0 z-10 px-4 py-3 bg-background/80 backdrop-blur-xl flex items-center gap-3 border-b border-border/30">
             <button onClick={() => setPreviewVid(null)} className="w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground hover:bg-accent/50"><ArrowLeft className="w-5 h-5" /></button>
@@ -171,22 +173,24 @@ const VideosPage = () => {
             </div>
           </div>
         </div>
-      </AppLayout>
+      </Wrapper>
     );
   }
 
   return (
-    <AppLayout onSelectConversation={() => {}} onNewChat={() => {}} activeConversationId={null}>
+    <Wrapper>
       <div className="h-full flex flex-col bg-background">
-        <AppSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} onNewChat={() => {}} currentMode="videos" />
+        {!embedded && <AppSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} onNewChat={() => {}} currentMode="videos" />}
         <ModelPickerSheet open={modelPickerOpen} onClose={() => setModelPickerOpen(false)} onSelect={m => { setSelectedModel(m); setModelPickerOpen(false); }} mode="videos" selectedModelId={selectedModel.id} />
 
-        <div className="sticky top-0 z-10 px-4 pt-3 pb-2 bg-background/80 backdrop-blur-xl">
-          <div className="flex items-center justify-between">
-            <button onClick={() => setSidebarOpen(true)} className="w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground"><Menu className="w-5 h-5" /></button>
-            <div className="w-9" />
+        {!embedded && (
+          <div className="sticky top-0 z-10 px-4 pt-3 pb-2 bg-background/80 backdrop-blur-xl">
+            <div className="flex items-center justify-between">
+              <button onClick={() => setSidebarOpen(true)} className="w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground"><Menu className="w-5 h-5" /></button>
+              <div className="w-9" />
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="flex-1 overflow-y-auto px-4 pb-24">
           {activeTab === "home" && (
@@ -328,7 +332,7 @@ const VideosPage = () => {
           e.target.value = "";
         }} />
       </div>
-    </AppLayout>
+    </Wrapper>
   );
 };
 
