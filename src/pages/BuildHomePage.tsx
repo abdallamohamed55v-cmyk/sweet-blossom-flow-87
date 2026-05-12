@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { BUILD_SEED_FILES } from "@/lib/buildSeedFiles";
 import BuildMobileSidebar from "@/components/BuildMobileSidebar";
-import UnicornBackground from "@/components/build/UnicornBackground";
+import UnicornBackground from "@/components/UnicornBackground";
 
 const ROTATING_PROMPTS = [
   "Ask Megsy to build a portfolio site...",
