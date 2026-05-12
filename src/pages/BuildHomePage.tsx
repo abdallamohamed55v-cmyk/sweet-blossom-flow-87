@@ -273,7 +273,7 @@ export default function BuildHomePage() {
   };
 
   return (
-    <div className="relative min-h-[100dvh] text-foreground overflow-hidden">
+    <div className="relative isolate min-h-[100dvh] text-foreground overflow-hidden bg-white dark:bg-black">
 
       <UnicornBackground />
       <BuildMobileSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
