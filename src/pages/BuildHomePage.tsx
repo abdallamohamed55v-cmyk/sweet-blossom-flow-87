@@ -9,7 +9,7 @@ import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
 import { BUILD_SEED_FILES } from "@/lib/buildSeedFiles";
-import BuildMobileSidebar from "@/components/build/BuildMobileSidebar";
+import BuildMobileSidebar from "@/components/build/BuildMobileSidebar.tsx";
 import UnicornBackground from "@/components/build/UnicornBackground.tsx";
 
 const ROTATING_PROMPTS = [
