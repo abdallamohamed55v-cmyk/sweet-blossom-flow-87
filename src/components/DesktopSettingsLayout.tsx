@@ -24,7 +24,6 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const EXTRA_NAV: NavItem[] = [
-  { id: "apis", label: "APIs", icon: Code2, path: "/apis" },
   { id: "egypt", label: "Egypt 🇪🇬", icon: Flag, path: "/egypt" },
 ];
 
