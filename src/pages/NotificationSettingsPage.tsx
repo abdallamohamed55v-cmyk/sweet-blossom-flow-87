@@ -97,7 +97,7 @@ const NotificationSettingsPage = () => {
       <div className="h-full overflow-y-auto">
         <div className="max-w-lg mx-auto px-4 py-6 space-y-6">
           <div className="flex items-center gap-3">
-            <button onClick={() => goBackOr(navigate, "/notifications")} className="p-2 rounded-lg hover:bg-muted transition-colors">
+            <button onClick={() => goBackOr(navigate, "/settings")} className="p-2 rounded-lg hover:bg-muted transition-colors">
               <ArrowLeft className="w-5 h-5 text-foreground" />
             </button>
             <h1 className="text-xl font-bold text-foreground">Notification Preferences</h1>
